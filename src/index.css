@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-display: "Cinzel", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-body: "Playfair Display", serif;
+  
+  --color-iron: #2c3e50;
+  --color-gold: #c5a059;
+  --color-dragon-blood: #8e1c1c;
+  --color-night: #0a0a0a;
+  --color-parchment: #f4e4bc;
+}
+
+@layer base {
+  body {
+    @apply bg-night text-parchment/90 font-serif selection:bg-gold selection:text-night;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-widest uppercase;
+  }
+}
+
+.got-border {
+  border: 1px solid theme('colors.gold / 30%');
+  position: relative;
+}
+
+.got-border::before, .got-border::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid theme('colors.gold');
+}
+
+.got-border::before {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.got-border::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.parchment-bg {
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9), rgba(20, 20, 20, 0.95)),
+              url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+}
+
+.sigil-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
